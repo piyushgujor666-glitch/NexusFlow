@@ -197,3 +197,11 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Verified the committed source and test files via GitHub read-back. **Tests and live MongoDB benchmark were not executed in this run**; no throughput or CI pass is claimed.
 - Commits: [audit timeout](https://github.com/piyushgujor666-glitch/NexusFlow/commit/20f79a9e119b61dc50b23a2366cd9282c0ffb08b), [CLI integration](https://github.com/piyushgujor666-glitch/NexusFlow/commit/22ac6c3c4c077766cf20b804986dc3a227e0b1b0), [tests](https://github.com/piyushgujor666-glitch/NexusFlow/commit/ccfbf8755a769c2c4a95dff78954ab3e6d80a8ee).
 - The repository already has commits on 10 distinct IST dates (14–23 November). This same-day work does not increase the count. Infotact portal acceptance, both weekly submissions, and the measured 5,000 writes/sec target remain unverified.
+
+## Day 11 — 10 December 2026 (IST)
+- Added `server/src/api-errors.js`, a reusable Express error middleware for consistent JSON error responses.
+- Malformed JSON requests now return HTTP 400, oversized request bodies return HTTP 413, and unexpected server errors return a generic HTTP 500 response without exposing internal error details to clients.
+- Integrated the middleware after the API routes so errors raised by the JSON body parser and route middleware use the same response format. Errors raised after response headers are sent are forwarded to Express.
+- Added four dependency-free regression tests in `server/test/api-errors.test.js` for malformed JSON, oversized bodies, generic error redaction/logging, and already-sent response handling.
+- **Local verification:** Node.js v22.16.0 — **4 tests passed, 0 failed** for the new middleware suite.
+- **Pending verification:** the full GitHub Actions backend/frontend workflow will be checked after this commit. Live MongoDB and production deployment were not tested as part of this API middleware change.

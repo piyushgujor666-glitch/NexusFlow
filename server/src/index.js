@@ -11,6 +11,7 @@ import {normalizeReading,normalizeBatch} from './telemetry.js';
 import {createIngestionHandlers} from './ingestion.js';
 import {getTelemetryAudit} from './telemetry-audit.js';
 import {createRecentTelemetryHandler} from './recent-telemetry.js';
+import {createApiErrorHandler} from './api-errors.js';
 const port=Number(process.env.PORT||4000),origin=process.env.CLIENT_ORIGIN||'http://localhost:5173';
 const {client,db}=await openDatabase(process.env.MONGO_URI||'mongodb://127.0.0.1:27017',process.env.DB_NAME||'nexusflow');
 const app=express();app.use(cors({origin}));app.use(express.json({limit:'3mb'}));
@@ -36,6 +37,7 @@ app.get('/api/alerts',async(_req,res)=>{res.json(await db.collection('alerts').f
 let timer;
 app.post('/api/simulation/start',(_req,res)=>{if(!timer)timer=setInterval(async()=>{const p=normalizeReading({sensor:'turbine-1',value:Math.round((65+Math.random()*40)*10)/10});try{await db.collection('telemetry').insertOne(p);engine.ingest(p);io.emit('telemetry',p)}catch(e){console.error('Simulation failed',e.message)}},800);res.json({ok:true,simulating:true})});
 app.post('/api/simulation/stop',(_req,res)=>{clearInterval(timer);timer=undefined;res.json({ok:true,simulating:false})});
+app.use(createApiErrorHandler());
 server.listen(port,()=>console.log('NexusFlow API http://localhost:'+port));
 async function shutdown(){clearInterval(timer);engine.close();io.close();server.close();await client.close();process.exit(0)}
 process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
