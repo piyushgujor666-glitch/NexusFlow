@@ -205,3 +205,11 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added four dependency-free regression tests in `server/test/api-errors.test.js` for malformed JSON, oversized bodies, generic error redaction/logging, and already-sent response handling.
 - **Local verification:** Node.js v22.16.0 — **4 tests passed, 0 failed** for the new middleware suite.
 - **Pending verification:** the full GitHub Actions backend/frontend workflow will be checked after this commit. Live MongoDB and production deployment were not tested as part of this API middleware change.
+
+## Day 12 — 11 December 2026 (IST)
+- Extracted the recent-alerts endpoint into `server/src/alerts.js` so database query behavior can be tested independently of the Express server.
+- Preserved the existing API contract: `GET /api/alerts` still returns up to 30 alerts ordered newest-first.
+- Added an explicit HTTP 503 response when MongoDB fails during either query creation or asynchronous cursor materialization. The failure is logged, rather than becoming an unhandled rejected Express 4 async route.
+- Added four dependency-free regression tests in `server/test/alerts.test.js` for ordering/limit behavior, synchronous query failures, asynchronous cursor failures, and dependency validation.
+- **Local verification:** Node.js v22.16.0 — **4 tests passed, 0 failed** for the new alerts handler suite.
+- **Pending verification:** GitHub Actions for this commit will be checked after push. Live MongoDB and production deployment were not tested as part of this change.
