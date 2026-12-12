@@ -7,7 +7,8 @@ import{LineChart,Line,XAxis,YAxis,Tooltip,ResponsiveContainer}from'recharts';
 import './style.css';
 import { serializeFlow, parseFlow } from './flow-json.js';
 import { mergeAlerts } from './alert-feed.js';
-const API=import.meta.env.VITE_API_URL||'http://localhost:4000';
+import { resolveApiBaseUrl } from './api-url.js';
+const API=resolveApiBaseUrl(import.meta.env.VITE_API_URL,import.meta.env.DEV);
 function Node({data,type}){return <div className={'node '+type}>{type!=='source'&&<Handle type="target" position={Position.Left}/>}<b>{data.label||type}</b><small>{type==='source'?data.sensor:type==='average'?'Window: '+data.window:type==='threshold'?data.operator+' '+data.limit:data.message}</small>{type!=='alert'&&<Handle type="source" position={Position.Right}/>}</div>}
 const nodeTypes={source:p=><Node {...p} type="source"/>,average:p=><Node {...p} type="average"/>,threshold:p=><Node {...p} type="threshold"/>,alert:p=><Node {...p} type="alert"/>};
 function App(){
@@ -21,7 +22,7 @@ function App(){
    if(!Array.isArray(data))throw Error('Invalid alerts response');
    if(!alertRequest.signal.aborted){setAlerts(old=>mergeAlerts(old,data));setAlertError('')}
   }).catch(()=>{if(!alertRequest.signal.aborted)setAlertError('Unable to load recent alerts. Live alerts may still appear.')});
-  const socket=io(API);socket.on('telemetry',p=>setPoints(old=>[...old,...(Array.isArray(p)?p:[p])].filter(item=>item&&typeof item.value==='number'&&Number.isFinite(item.value)).slice(-70)));socket.on('alert',a=>setAlerts(old=>mergeAlerts(old,[a])));
+  const socket=io(API||window.location.origin);socket.on('telemetry',p=>setPoints(old=>[...old,...(Array.isArray(p)?p:[p])].filter(item=>item&&typeof item.value==='number'&&Number.isFinite(item.value)).slice(-70)));socket.on('alert',a=>setAlerts(old=>mergeAlerts(old,[a])));
   return()=>{alertRequest.abort();socket.disconnect()};
  },[setNodes,setEdges]);
  function exportGraph() {

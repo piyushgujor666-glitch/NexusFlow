@@ -221,3 +221,11 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added four dependency-free tests in `client/test/alert-feed.test.js`. Node.js v22.16.0: **4 passed, 0 failed** on the new helper and test source. Both committed blobs must match the locally tested Git hashes before publishing.
 - The browser integration, full CI for this commit, live MongoDB benchmark, and Infotact submission remain unverified at the time of writing.
 - Added root `vercel.json` with Vercel Services for the Vite client and Express server; API paths route to the server before the frontend catch-all. This records the deployment configuration only; a Vercel deployment has not yet been run.
+ 
+### Vercel connectivity follow-up — 12 December 2026
+- Fixed the production API base URL: if `VITE_API_URL` is not provided, local development still uses `http://localhost:4000`, while production uses same-origin relative API paths instead of incorrectly requesting the visitor's own `localhost:4000`.
+- Routed `/socket.io/*` to the Express service before the frontend catch-all so Socket.IO polling and WebSocket upgrade requests reach the backend.
+- Exported the Node HTTP server for Vercel's Express/WebSocket runtime and prevented the local `server.listen()` call from running in the Vercel function environment. Local development still starts the listener normally.
+- Vercel startup now requires `MONGO_URI` to be configured instead of silently attempting to connect to localhost in production.
+- Added five dependency-free API URL resolution tests: **5 passed, 0 failed** with Node.js v22.16.0. Full GitHub Actions, Vercel deployment, MongoDB connectivity and live Socket.IO integration remain pending.
+- Added `docs/VERCEL_DEPLOYMENT.md` documenting the required Vercel Services project setting, private backend environment variables and post-deployment health/socket checks. The Vercel dashboard setting and environment variables must still be completed by the repository owner.
