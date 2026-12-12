@@ -220,3 +220,4 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added `client/src/alert-feed.js` to merge saved alerts with live Socket.IO events, discard malformed alerts, deduplicate matching MongoDB _id / socket id values, sort by time and retain the newest 30 alerts. Late history responses no longer discard live alerts.
 - Added four dependency-free tests in `client/test/alert-feed.test.js`. Node.js v22.16.0: **4 passed, 0 failed** on the new helper and test source. Both committed blobs must match the locally tested Git hashes before publishing.
 - The browser integration, full CI for this commit, live MongoDB benchmark, and Infotact submission remain unverified at the time of writing.
+- Added root `vercel.json` with Vercel Services for the Vite client and Express server; API paths route to the server before the frontend catch-all. This records the deployment configuration only; a Vercel deployment has not yet been run.
