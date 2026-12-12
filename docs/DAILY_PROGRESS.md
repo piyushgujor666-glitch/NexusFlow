@@ -213,3 +213,10 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added four dependency-free regression tests in `server/test/alerts.test.js` for ordering/limit behavior, synchronous query failures, asynchronous cursor failures, and dependency validation.
 - **Local verification:** Node.js v22.16.0 — **4 tests passed, 0 failed** for the new alerts handler suite.
 - **Pending verification:** GitHub Actions for this commit will be checked after push. Live MongoDB and production deployment were not tested as part of this change.
+
+## Day 13 — 12 December 2026 (IST)
+- Verified that Day 12's GitHub Actions workflow completed successfully: https://github.com/piyushgujor666-glitch/NexusFlow/actions/runs/48732065261.
+- Fixed the dashboard's alert-history request so HTTP errors and non-array responses no longer overwrite its alert array. Display an accessible status message when history is unavailable.
+- Added `client/src/alert-feed.js` to merge saved alerts with live Socket.IO events, discard malformed alerts, deduplicate matching MongoDB _id / socket id values, sort by time and retain the newest 30 alerts. Late history responses no longer discard live alerts.
+- Added four dependency-free tests in `client/test/alert-feed.test.js`. Node.js v22.16.0: **4 passed, 0 failed** on the new helper and test source. Both committed blobs must match the locally tested Git hashes before publishing.
+- The browser integration, full CI for this commit, live MongoDB benchmark, and Infotact submission remain unverified at the time of writing.
