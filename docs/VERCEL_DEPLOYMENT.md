@@ -17,7 +17,7 @@ NexusFlow uses two services in one repository: the Vite dashboard under `client/
 ## Verify the deployment
 
 1. Open `https://YOUR-DEPLOYMENT-DOMAIN/api/health`. A healthy backend returns JSON with `ok: true` and `database: "connected"`.
-2. Open the dashboard. Its status should change from **API offline** to **Connected** once `/api/flow` responds successfully.
+2. Open the dashboard. Its status badge checks `/api/health` on load and every 15 seconds. It displays **Connected** only when the API confirms MongoDB is connected; otherwise it displays **API offline**. The saved graph loads separately from `/api/flow`.
 3. Start the simulator. Check the browser Network panel for a successful `/socket.io/` connection and verify that telemetry readings and alerts update.
 4. If health returns an error, check the Vercel server-service runtime logs and confirm that `MONGO_URI` and `DB_NAME` are set correctly.
 

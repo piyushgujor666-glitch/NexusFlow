@@ -8,6 +8,7 @@ NexusFlow is an Advanced MERN Stack Engineering prototype for visual IoT telemet
 - JSON import/export with client-side validation and backend graph validation
 - Time-Series collection verification at startup and telemetry normalization
 - Batch and individual ingestion APIs, real-time alerts, and sensor simulation
+- Dashboard API health monitoring backed by the MongoDB ping endpoint, with periodic connection-status refresh
 - Storage-audit endpoint reporting MongoDB collection metrics
 - Concurrent HTTP ingestion benchmark (no throughput result is claimed without running it)
 - Automated unit tests; GitHub Actions CI configuration

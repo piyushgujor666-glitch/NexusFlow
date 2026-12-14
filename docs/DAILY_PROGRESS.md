@@ -229,3 +229,13 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Vercel startup now requires `MONGO_URI` to be configured instead of silently attempting to connect to localhost in production.
 - Added five dependency-free API URL resolution tests: **5 passed, 0 failed** with Node.js v22.16.0. Full GitHub Actions, Vercel deployment, MongoDB connectivity and live Socket.IO integration remain pending.
 - Added `docs/VERCEL_DEPLOYMENT.md` documenting the required Vercel Services project setting, private backend environment variables and post-deployment health/socket checks. The Vercel dashboard setting and environment variables must still be completed by the repository owner.
+
+## Day 14 — 13 December 2026 (IST)
+- Confirmed the previous Vercel connectivity commit `7dca916` completed GitHub Actions successfully.
+- Added `client/src/api-health.js` so the dashboard considers the backend healthy only when `GET /api/health` returns a successful response with both `ok: true` and `database: "connected"`.
+- The dashboard now checks health immediately and refreshes every 15 seconds, prevents overlapping health checks, and cancels the timer/request when the component unmounts.
+- Hardened saved graph loading by checking the HTTP status and validating that the response contains node and edge arrays before updating React Flow state.
+- Added distinct accessible status badge styles for Connected, API offline and Loading states.
+- Added six dependency-free health-check tests. Local Node.js test run: **6 passed, 0 failed**.
+- Updated README and Vercel deployment instructions to explain the health badge and verification behavior.
+- **Not yet verified:** full GitHub Actions for this commit, Vercel production deployment, live MongoDB ping, and live Socket.IO telemetry.
