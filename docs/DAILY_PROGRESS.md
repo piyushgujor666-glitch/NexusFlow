@@ -239,3 +239,12 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added six dependency-free health-check tests. Local Node.js test run: **6 passed, 0 failed**.
 - Updated README and Vercel deployment instructions to explain the health badge and verification behavior.
 - **Not yet verified:** full GitHub Actions for this commit, Vercel production deployment, live MongoDB ping, and live Socket.IO telemetry.
+
+## Day 15 — 15 December 2026 (IST)
+- Confirmed Day 14's dashboard API health-monitoring commit passed GitHub Actions: https://github.com/piyushgujor666-glitch/NexusFlow/actions/runs/49331081129.
+- Added `client/src/telemetry-feed.js` to merge recent REST telemetry with live Socket.IO readings, keep readings chronological, remove duplicate sensor/timestamp/value samples, reject malformed/non-finite values, and cap the feed at 70 points.
+- Updated the dashboard so a late REST history response merges into current state instead of replacing and losing readings already received over Socket.IO.
+- Configured explicit Socket.IO reconnection settings and added visible live-feed states for Connecting, Connected, Reconnecting, and Offline. Server-initiated disconnects trigger a client reconnect attempt; socket and manager listeners are cleaned up when the dashboard unmounts.
+- Added seven dependency-free regression tests for single/batch payloads, history/live merging, deduplication, feed bounds, malformed values, input immutability and invalid limits.
+- **Local verification:** Node.js v22.16.0 — **7 tests passed, 0 failed** for the new telemetry-feed helper.
+- **Not yet verified:** full GitHub Actions for this commit, browser-level Socket.IO reconnect behavior, live telemetry through the deployed Vercel services, and MongoDB production connectivity.

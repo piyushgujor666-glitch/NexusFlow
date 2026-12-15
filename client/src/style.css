@@ -2,3 +2,5 @@
 
 .importbutton{display:inline-flex;align-items:center;cursor:pointer;border:1px solid #cad9e8;background:#fff;color:#16314e;padding:8px;border-radius:10px;font-weight:650;font-size:12px}
 .importbutton:hover,.importbutton:focus-within{background:#e9f5ff}
+
+.socket-status{font-weight:700}.socket-status.online{color:#087b65}.socket-status.offline{color:#b42318}.socket-status.pending{color:#8a6100}
