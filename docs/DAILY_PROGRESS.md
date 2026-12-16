@@ -248,3 +248,11 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added seven dependency-free regression tests for single/batch payloads, history/live merging, deduplication, feed bounds, malformed values, input immutability and invalid limits.
 - **Local verification:** Node.js v22.16.0 — **7 tests passed, 0 failed** for the new telemetry-feed helper.
 - **Not yet verified:** full GitHub Actions for this commit, browser-level Socket.IO reconnect behavior, live telemetry through the deployed Vercel services, and MongoDB production connectivity.
+
+## Day 16 — 16 December 2026 (IST)
+- Verified Day 15 CI success: https://github.com/piyushgujor666-glitch/NexusFlow/actions/runs/49509977840.
+- Added `client/src/telemetry-buffer.js`: coalesces incoming Socket.IO readings into 100 ms batches, retains at most 70 pending display points using the existing merge helper, and cancels queued updates on unmount.
+- Integrated the buffer into the dashboard's socket lifecycle, memoized the latest 35 chart points, and disabled repeated line animations. Backend ingestion and persistence are unchanged; buffering affects only the displayed recent window.
+- Added six regression tests in `client/test/telemetry-buffer.test.js`, covering event coalescing, bounds and ordering, malformed input, repeated flushes, cleanup and validation.
+- **Local verification:** Node.js v22.16.0, six focused tests passed, zero failed; source and test Git blob hashes checked against the tested files. The test verifies 20 events coalesce into one flush with a controlled scheduler, not a measured browser performance benchmark.
+- Full CI for this commit, browser profiling, production Vercel deployment and live MongoDB/Socket.IO integration remain unverified.
