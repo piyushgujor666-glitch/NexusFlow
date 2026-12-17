@@ -47,7 +47,7 @@ NexusFlow is an Advanced MERN Stack Engineering prototype for visual IoT telemet
 
 On Windows PowerShell, replace `cp` with `Copy-Item`.
 
-For deployment to Vercel Services, follow [the Vercel deployment guide](docs/VERCEL_DEPLOYMENT.md).\n\n## Verify the MID-review requirements
+For deployment to Vercel Services, follow [the Vercel deployment guide](docs/VERCEL_DEPLOYMENT.md) and [the API security notes](docs/SECURITY.md).\n\n## Verify the MID-review requirements
 
 - MongoDB Time-Series configuration: `db.getCollectionInfos({name:'telemetry'})` in `mongosh`
 - API health: `GET http://localhost:4000/api/health`

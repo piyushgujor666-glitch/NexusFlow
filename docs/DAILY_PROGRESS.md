@@ -256,3 +256,13 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added six regression tests in `client/test/telemetry-buffer.test.js`, covering event coalescing, bounds and ordering, malformed input, repeated flushes, cleanup and validation.
 - **Local verification:** Node.js v22.16.0, six focused tests passed, zero failed; source and test Git blob hashes checked against the tested files. The test verifies 20 events coalesce into one flush with a controlled scheduler, not a measured browser performance benchmark.
 - Full CI for this commit, browser profiling, production Vercel deployment and live MongoDB/Socket.IO integration remain unverified.
+
+## Day 17 — 17 December 2026 (IST)
+- Confirmed Day 16's GitHub Actions workflow passed: https://github.com/piyushgujor666-glitch/NexusFlow/actions/runs/49716318540.
+- Added `server/src/request-security.js` to apply baseline API response security headers: content-type sniffing protection, clickjacking protection, a restrictive API content security policy, a permissions policy, a strict referrer policy, and `Cache-Control: no-store` for API responses.
+- Protected the JSON write endpoints `POST /api/flow`, `POST /api/telemetry`, and `POST /api/telemetry/batch` by requiring an `application/json` content type. Unsupported or missing media types receive HTTP 415. Bodyless simulation controls and read-only endpoints remain unaffected.
+- Registered the middleware before CORS and JSON body parsing so security headers are set even when JSON parsing later fails.
+- Added seven dependency-free tests in `server/test/request-security.test.js` covering response headers, JSON/charset acceptance, missing and unsupported content types, read/bodyless route behavior, exact route matching, and configuration validation.
+- **Local verification:** Node.js v22.16.0 — **7 tests passed, 0 failed**. Git blob hashes for the new middleware and test files were computed from the tested local files and checked before push.
+- Added `docs/SECURITY.md` describing the middleware behavior and remaining production security work. This is a baseline hardening change, not authentication, authorization, distributed rate limiting, or a full security audit.
+- **Not yet verified:** full GitHub Actions for this commit, live Vercel deployment, browser/API integration, authentication/authorization, and production security testing.
