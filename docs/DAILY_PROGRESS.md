@@ -266,3 +266,12 @@ Run the graph tests with `cd server && npm install && npm test`.
 - **Local verification:** Node.js v22.16.0 — **7 tests passed, 0 failed**. Git blob hashes for the new middleware and test files were computed from the tested local files and checked before push.
 - Added `docs/SECURITY.md` describing the middleware behavior and remaining production security work. This is a baseline hardening change, not authentication, authorization, distributed rate limiting, or a full security audit.
 - **Not yet verified:** full GitHub Actions for this commit, live Vercel deployment, browser/API integration, authentication/authorization, and production security testing.
+
+## Day 18 — 18 December 2026 (IST)
+- Confirmed Day 17's GitHub Actions workflow passed: https://github.com/piyushgujor666-glitch/NexusFlow/actions/runs/49985370090.
+- Added `server/src/request-monitor.js` for structured HTTP request monitoring: logs responses taking at least 500 ms, completed HTTP 5xx responses, and interrupted connections. A request matching multiple conditions generates one entry with multiple reasons.
+- Registered the monitoring middleware before security checks, CORS and JSON parsing. Log entries contain method, registered route pattern (or `unmatched`), completed status (or `null` on interruption), elapsed milliseconds and reasons; this middleware does not log raw URLs, query strings or bodies.
+- Fast successful responses are not logged. The middleware removes its counterpart event listener on completion/interruption, preventing duplicate reports.
+- Added seven dependency-free tests for fast responses, slow requests, quick and slow 5xx responses, interruptions, completed-close handling, and configuration validation.
+- **Local verification:** Node.js v24.24.0 — **7 tests passed, 0 failed**; entry-point syntax checked. Updated README with monitoring behavior and fixed a literal newline formatting typo.
+- **Pending verification:** full CI after this commit, live Express/MongoDB integration, production log collection and performance benchmark. No live throughput improvement or production deployment is claimed.

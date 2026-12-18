@@ -10,6 +10,7 @@ NexusFlow is an Advanced MERN Stack Engineering prototype for visual IoT telemet
 - Batch and individual ingestion APIs, real-time alerts, and sensor simulation
 - Dashboard API health monitoring backed by the MongoDB ping endpoint, with periodic connection-status refresh
 - Storage-audit endpoint reporting MongoDB collection metrics
+- Structured HTTP request monitoring for responses taking at least 500 ms, server errors, and interrupted requests
 - Concurrent HTTP ingestion benchmark (no throughput result is claimed without running it)
 - Automated unit tests; GitHub Actions CI configuration
 
@@ -47,7 +48,9 @@ NexusFlow is an Advanced MERN Stack Engineering prototype for visual IoT telemet
 
 On Windows PowerShell, replace `cp` with `Copy-Item`.
 
-For deployment to Vercel Services, follow [the Vercel deployment guide](docs/VERCEL_DEPLOYMENT.md) and [the API security notes](docs/SECURITY.md).\n\n## Verify the MID-review requirements
+For deployment to Vercel Services, follow [the Vercel deployment guide](docs/VERCEL_DEPLOYMENT.md) and [the API security notes](docs/SECURITY.md).
+
+## Verify the MID-review requirements
 
 - MongoDB Time-Series configuration: `db.getCollectionInfos({name:'telemetry'})` in `mongosh`
 - API health: `GET http://localhost:4000/api/health`
@@ -57,6 +60,10 @@ For deployment to Vercel Services, follow [the Vercel deployment guide](docs/VER
 - Real ingestion benchmark: after API and MongoDB are running, execute `cd server && npm run benchmark`. Environment variables `COUNT`, `BATCH`, and `CONCURRENCY` tune the workload. Record observed writes/sec, not the 5,000 writes/sec target as if already achieved.
 
 The project's `.github/workflows/ci.yml` defines backend tests, frontend tests and a Vite production build for GitHub Actions. A committed workflow does **not** itself prove a passing run; review the [Actions tab](https://github.com/piyushgujor666-glitch/NexusFlow/actions).
+
+## API request monitoring
+
+The server writes JSON warning logs for slow HTTP requests (500 ms or more), HTTP 5xx responses and interrupted connections. Each entry records the HTTP method, registered route pattern (or `unmatched`), completed response status (or `null`), duration in milliseconds and reasons. Request bodies, query strings and raw URLs are not included in these monitoring entries. Fast successful responses are not logged. This is local process-level observability, not a centralized metrics service or a measured throughput result.
 
 ## Review progress
 
