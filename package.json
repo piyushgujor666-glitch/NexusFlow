@@ -1,0 +1,9 @@
+{
+  "name": "nexusflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:release": "node --test scripts/release-checks.test.js",
+    "verify": "node scripts/verify-release.js"
+  }
+}

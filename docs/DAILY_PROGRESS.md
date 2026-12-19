@@ -282,3 +282,11 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Checks reject HTML (including frontend routing mistakes), redirects, unsuccessful HTTP status and malformed JSON/contracts; each has a configurable timeout. The tool continues checking the remaining endpoints after a failure and exits nonzero if any fail.
 - Added seven dependency-free mocked-fetch regression tests, covering success, input validation, routes, deadlines, failure handling, and contract validation. Local Node.js v24.24.0: **7 passed, 0 failed**; CLI syntax also checked.
 - Documented local and deployed usage in the README and Vercel guide. No live deployment URL or MongoDB instance was supplied, so no live smoke test or throughput measurement is claimed.
+
+## Day 20 — 19 December 2026 (IST; completed early alongside Day 19)
+- Confirmed Day 19's GitHub Actions workflow passed: https://github.com/piyushgujor666-glitch/NexusFlow/actions/runs/50441877557.
+- Added a dependency-free root `npm run verify` release command to execute release-runner tests, backend tests, frontend tests and the Vite production build in sequence after package dependencies are installed.
+- Added a structured per-stage verification summary and failure exit status, with remaining stages still run even when one stage fails. The CLI invokes npm via Node rather than platform-specific shell commands.
+- Added five release-runner unit tests and included them in the GitHub Actions backend job. Local Node.js v24.24.0: **5 passed, 0 failed**. Also verified the CLI's actual subprocess orchestration and exit status using temporary dummy packages for success and simulated failure; this fixture is not a real backend/frontend build.
+- Added `docs/RELEASE_HANDOFF.md` with reproducible commands, verified CI links, actual evidence status and remaining production limitations; linked it from README.
+- Day 11–20 development milestones are complete; Day 19 and Day 20 share the real commit date of 19 December. They count as two commits, not two distinct activity dates. Live MongoDB, deployed system, actual 5,000 writes/sec benchmark, final CI and portal submission still require verification.

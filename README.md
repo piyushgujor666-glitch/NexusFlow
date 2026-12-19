@@ -62,6 +62,10 @@ For deployment to Vercel Services, follow [the Vercel deployment guide](docs/VER
 
 The project's `.github/workflows/ci.yml` defines backend tests, frontend tests and a Vite production build for GitHub Actions. A committed workflow does **not** itself prove a passing run; review the [Actions tab](https://github.com/piyushgujor666-glitch/NexusFlow/actions).
 
+## Release verification
+
+From the repository root, after installing both packages, run `npm run verify`. The command runs the release runner tests, backend tests, frontend tests and Vite build, returning nonzero on any failure. See [the final handoff](docs/RELEASE_HANDOFF.md) for reproducible commands and evidence status.
+
 ## API request monitoring
 
 The server writes JSON warning logs for slow HTTP requests (500 ms or more), HTTP 5xx responses and interrupted connections. Each entry records the HTTP method, registered route pattern (or `unmatched`), completed response status (or `null`), duration in milliseconds and reasons. Request bodies, query strings and raw URLs are not included in these monitoring entries. Fast successful responses are not logged. This is local process-level observability, not a centralized metrics service or a measured throughput result.
