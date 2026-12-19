@@ -21,6 +21,26 @@ NexusFlow uses two services in one repository: the Vite dashboard under `client/
 3. Start the simulator. Check the browser Network panel for a successful `/socket.io/` connection and verify that telemetry readings and alerts update.
 4. If health returns an error, check the Vercel server-service runtime logs and confirm that `MONGO_URI` and `DB_NAME` are set correctly.
 
+## Automated read-only smoke check
+
+When the backend is running, execute from `server/`:
+
+```bash
+npm run smoke
+```
+
+For a deployed origin, use PowerShell:
+
+```powershell
+$env:API_URL = "https://YOUR-DEPLOYMENT-DOMAIN"
+npm run smoke
+Remove-Item Env:API_URL
+```
+
+Or macOS/Linux: `API_URL=https://YOUR-DEPLOYMENT-DOMAIN npm run smoke`.
+
+The command checks five JSON GET endpoints: health, saved graph, recent telemetry, alerts and native time-series storage audit. Any failed check exits nonzero. It refuses redirects and checks response contracts, which helps identify an incorrect frontend catch-all rewrite. Requests default to a five-second timeout per endpoint (`SMOKE_TIMEOUT_MS` may override it). The report contains endpoint names and pass/fail reasons, not raw telemetry or private configuration. This command does not write to MongoDB, test WebSocket delivery or measure throughput.
+
 ## Important
 
 The GitHub changes configure the application for the Vercel Services runtime; they do not create a Vercel project, set dashboard framework options, add private environment variables, or prove a production deployment. Those steps must be completed in the Vercel account. Never paste the MongoDB connection string into a public issue or commit it to Git.

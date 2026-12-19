@@ -275,3 +275,10 @@ Run the graph tests with `cd server && npm install && npm test`.
 - Added seven dependency-free tests for fast responses, slow requests, quick and slow 5xx responses, interruptions, completed-close handling, and configuration validation.
 - **Local verification:** Node.js v24.24.0 — **7 tests passed, 0 failed**; entry-point syntax checked. Updated README with monitoring behavior and fixed a literal newline formatting typo.
 - **Pending verification:** full CI after this commit, live Express/MongoDB integration, production log collection and performance benchmark. No live throughput improvement or production deployment is claimed.
+
+## Day 19 — 19 December 2026 (IST)
+- Confirmed Day 18's GitHub Actions completed successfully: https://github.com/piyushgujor666-glitch/NexusFlow/actions/runs/50282053475.
+- Added `npm run smoke` in the server package, a read-only deployment smoke test for health, saved graph, recent telemetry, alerts, and native time-series audit contracts.
+- Checks reject HTML (including frontend routing mistakes), redirects, unsuccessful HTTP status and malformed JSON/contracts; each has a configurable timeout. The tool continues checking the remaining endpoints after a failure and exits nonzero if any fail.
+- Added seven dependency-free mocked-fetch regression tests, covering success, input validation, routes, deadlines, failure handling, and contract validation. Local Node.js v24.24.0: **7 passed, 0 failed**; CLI syntax also checked.
+- Documented local and deployed usage in the README and Vercel guide. No live deployment URL or MongoDB instance was supplied, so no live smoke test or throughput measurement is claimed.
